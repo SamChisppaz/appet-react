@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Usuario from '../../models/Usuario.js';
 import styles from './FormularioRegistro.module.css';
+import CampoContrasena from '../comunes/CampoContrasena.jsx';
 import { API_URL } from '../../config.js';
 
 // formulario de registro que crea un ciudadano nuevo después de validar sus datos
@@ -185,10 +186,8 @@ export default function FormularioRegistro({ alRegistroExitoso }) {
 
       <div className={styles.campo}>
         <label htmlFor="password-reg" className="form-label">Contraseña</label>
-        <input
-          type="password"
+        <CampoContrasena
           id="password-reg"
-          className="form-control"
           placeholder="Mín. 8 caracteres, 1 mayúscula, 1 número"
           value={contrasena}
           onChange={(evento) => setContrasena(evento.target.value)}

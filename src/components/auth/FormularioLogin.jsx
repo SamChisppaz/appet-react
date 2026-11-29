@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Usuario from '../../models/Usuario.js';
 import styles from './FormularioLogin.module.css';
+import CampoContrasena from '../comunes/CampoContrasena.jsx';
 import { API_URL } from '../../config.js';
 
 // formulario de login valida el correo y la contraseña antes de continuar
@@ -96,10 +97,8 @@ export default function FormularioLogin({ alOlvidarContrasena, alIniciarSesionEx
 
       <div className={styles.campo}>
         <label htmlFor="password" className="form-label">Contraseña</label>
-        <input
-          type="password"
+        <CampoContrasena
           id="password"
-          className="form-control"
           value={contrasena}
           onChange={(evento) => setContrasena(evento.target.value)}
         />
