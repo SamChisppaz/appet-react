@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Usuario from '../../models/Usuario.js';
 import styles from './RecuperarContrasena.module.css';
+import CampoContrasena from '../comunes/CampoContrasena.jsx';
 import { API_URL } from '../../config.js';
 
 // pantalla de recuperar contraseña, va en dos pasos:
@@ -48,8 +49,8 @@ export default function RecuperarContrasena({ alVolver }) {
       const datos = await respuesta.json();
 
       if (respuesta.ok) {
-        // todavia no hay servidor de correo conectado, asi que mostramos
-        // el codigo aqui mismo en vez de mandarlo por email
+        // no hay servidor de correo, asi que el codigo
+        // viaja en la respuesta y se muestra en pantalla como un correo simulado
         setTokenSimulado(datos.tokenSimulado || '');
         setPaso('cambiar');
       } else {
@@ -131,9 +132,10 @@ export default function RecuperarContrasena({ alVolver }) {
           Ingresa el código que te enviamos y tu nueva contraseña.
         </p>
 
+        {/* correo simulado: aqui se muestra el codigo que normalmente llegaria por email */}
         {tokenSimulado && (
           <p className={styles['mensaje-exito']}>
-            Modo de prueba: tu código es <strong>{tokenSimulado}</strong> (en producción llegaría por correo). El código vence en 30 minutos.
+            Correo simulado: tu código de verificación es <strong>{tokenSimulado}</strong>. Vence en 30 minutos.
           </p>
         )}
 
@@ -152,10 +154,8 @@ export default function RecuperarContrasena({ alVolver }) {
 
           <div className={styles.campo}>
             <label htmlFor="nueva-contrasena" className="form-label">Nueva contraseña</label>
-            <input
-              type="password"
+            <CampoContrasena
               id="nueva-contrasena"
-              className="form-control"
               placeholder="Mín. 8 caracteres, 1 mayúscula, 1 número"
               value={nuevaContrasena}
               onChange={(evento) => setNuevaContrasena(evento.target.value)}
@@ -165,10 +165,8 @@ export default function RecuperarContrasena({ alVolver }) {
 
           <div className={styles.campo}>
             <label htmlFor="confirmar-contrasena" className="form-label">Confirmar contraseña</label>
-            <input
-              type="password"
+            <CampoContrasena
               id="confirmar-contrasena"
-              className="form-control"
               value={confirmarContrasena}
               onChange={(evento) => setConfirmarContrasena(evento.target.value)}
             />
